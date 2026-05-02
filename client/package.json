@@ -1,0 +1,13 @@
+{
+  "name": "ps2-online-client",
+  "version": "1.0.0",
+  "description": "PS2 Online Local Bridge Client",
+  "main": "bridge.js",
+  "scripts": {
+    "host": "node bridge.js host",
+    "guest": "node bridge.js guest"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.2"
+  }
+}

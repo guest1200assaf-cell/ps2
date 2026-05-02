@@ -1,0 +1,12 @@
+{
+  "name": "ps2-online",
+  "version": "1.0.0",
+  "description": "PS2 Online Lobby & Relay",
+  "scripts": {
+    "start": "node server/index.js",
+    "install-all": "cd server && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

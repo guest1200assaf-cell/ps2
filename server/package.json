@@ -1,0 +1,14 @@
+{
+  "name": "ps2-online-server",
+  "version": "1.0.0",
+  "description": "PS2 Online Lobby & Relay Server",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS2 Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="ps2-icon">PS2</span>
+        <span class="online-badge">ONLINE</span>
+      </div>
+      <p class="subtitle">العب مع صديقك — كل واحد على جهازه</p>
+    </header>
+
+    <!-- Step 1: Enter name -->
+    <section id="step-name" class="card active">
+      <h2>ادخل اسمك</h2>
+      <input type="text" id="player-name" placeholder="اسمك في اللعبة" maxlength="20" autocomplete="off" />
+      <div class="btn-row">
+        <button id="btn-create" class="btn btn-primary" disabled>إنشاء غرفة</button>
+        <button id="btn-join-toggle" class="btn btn-secondary" disabled>الانضمام لغرفة</button>
+      </div>
+    </section>
+
+    <!-- Step 1b: Join with code -->
+    <section id="step-join" class="card">
+      <h2>ادخل كود الغرفة</h2>
+      <input type="text" id="room-code-input" placeholder="مثال: ABC123" maxlength="6" autocomplete="off" />
+      <div class="btn-row">
+        <button id="btn-join-confirm" class="btn btn-primary">انضم</button>
+        <button id="btn-join-back" class="btn btn-ghost">رجوع</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Waiting -->
+    <section id="step-waiting" class="card">
+      <h2>في انتظار صديقك</h2>
+      <div class="room-code-display">
+        <span class="label">كود الغرفة</span>
+        <span id="display-code" class="code">------</span>
+        <button id="btn-copy" class="btn btn-ghost btn-small">نسخ</button>
+      </div>
+      <div class="players-row">
+        <div class="player-slot host">
+          <div class="avatar">1</div>
+          <span id="host-name">أنت</span>
+          <span class="badge">مضيف</span>
+        </div>
+        <div class="vs">VS</div>
+        <div class="player-slot guest">
+          <div class="avatar pulse">?</div>
+          <span id="guest-name">في الانتظار...</span>
+        </div>
+      </div>
+      <p class="hint">أرسل الكود لصديقك ليتصل</p>
+    </section>
+
+    <!-- Step 3: Ready -->
+    <section id="step-ready" class="card">
+      <h2>الغرفة جاهزة!</h2>
+      <div class="players-row">
+        <div class="player-slot host">
+          <div class="avatar green">1</div>
+          <span id="ready-host-name">—</span>
+          <span class="badge">مضيف</span>
+        </div>
+        <div class="vs green">VS</div>
+        <div class="player-slot guest">
+          <div class="avatar green">2</div>
+          <span id="ready-guest-name">—</span>
+        </div>
+      </div>
+
+      <div class="setup-box">
+        <h3>خطوات الإعداد</h3>
+        <ol id="setup-steps"></ol>
+      </div>
+
+      <div class="status-row">
+        <div class="status-dot" id="relay-status"></div>
+        <span id="relay-label">جاري الاتصال بالـ Relay...</span>
+      </div>
+
+      <button id="btn-leave" class="btn btn-ghost btn-small">مغادرة</button>
+    </section>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
